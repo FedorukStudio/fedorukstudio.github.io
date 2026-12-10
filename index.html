@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fedorukstudio — mājaslapas biznesam</title>
-<meta name="claude:search" content="Сайт небольшой веб-студии Fedorukstudio, которая делает сайты на заказ для местного бизнеса. Яркий жёлтый плакатный дизайн с рисованным эскизом сайта и рукописными пометками, разделы услуг, этапов работы, вопросов и контактов с кнопками почты и WhatsApp. Тёмная тема по умолчанию с переключением на светлую; языки: латышский по умолчанию, русский, английский. Похоже на сайт-визитку фрилансера или портфолио веб-дизайнера.">
+<meta name="claude:search" content="Сайт небольшой веб-студии Fedorukstudio, которая делает сайты на заказ для местного бизнеса. Яркий жёлтый плакатный дизайн с рисованным эскизом сайта и рукописными пометками, разделы услуг, этапов работы, вопросов и контактов с кнопками почты и WhatsApp и формой для сообщения прямо с сайта. Тёмная тема по умолчанию с переключением на светлую; языки: латышский по умолчанию, русский, английский. Похоже на сайт-визитку фрилансера или портфолио веб-дизайнера.">
 <meta name="description" content="Fedorukstudio — mājaslapas pēc pasūtījuma mazajam biznesam Jelgavā un visā Latvijā.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,14 +109,24 @@ details p{padding:0 0 20px;color:var(--soft);max-width:36em}
 /* contact */
 .contact{background:#2340c9;color:#fffaf0}
 :root .contact{--line:#fffaf0}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;align-items:center}
 .contact p{color:#e4e8ff;font-size:18px;margin-top:18px;max-width:30em}
 .contact .btn{background:#ffd23f;color:#1b1a17;border-color:#1b1a17;box-shadow:5px 5px 0 #1b1a17;font-size:19px;padding:18px 28px}
 .contact .btn.alt{background:transparent;color:#fffaf0;border-color:#fffaf0;box-shadow:none;font-size:17px;padding:16px 22px}
 .contact .wanote{font-size:15px;color:#e4e8ff}
 .contact .addr{font-size:clamp(18px,2.4vw,26px)}
 .contact .copy{color:#ffd23f}
-.card{background:#fffaf0;color:#1b1a17;border-radius:20px;padding:28px;transform:rotate(1.2deg);box-shadow:8px 8px 0 #1b1a17;border:2px solid #1b1a17}
+.card{background:#fffaf0;color:#1b1a17;border-radius:20px;padding:28px;box-shadow:8px 8px 0 #1b1a17;border:2px solid #1b1a17}
+.card label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.card input,.card textarea{width:100%;font:16px Onest,sans-serif;color:#1b1a17;background:#fff;border:2px solid #1b1a17;border-radius:10px;padding:10px 12px;min-height:46px}
+.card textarea{resize:vertical;min-height:120px}
+.card input:focus-visible,.card textarea:focus-visible{outline:3px solid #2340c9;outline-offset:1px}
+.card .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.send{margin-top:18px;font:600 17px Onest,sans-serif;background:#1b1a17;color:#ffd23f;border:0;border-radius:12px;padding:14px 26px;min-height:50px;cursor:pointer}
+.send:disabled{opacity:.6;cursor:wait}
+.fmsg{margin-top:12px;font-size:15px;min-height:1.4em;color:#1b1a17}
+.fmsg.bad{color:#b3261e}
+.card{position:relative}
 .card .hand{font-size:28px;color:#2340c9;line-height:1.1}
 .card ul{margin:14px 0 0;padding-left:20px;color:#4a463b}
 .card li{margin:6px 0}
@@ -294,15 +304,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
         <span class="toast" id="toast" role="status"></span>
       </div>
     </div>
-    <div class="card">
-      <p class="hand" data-i="k_h">Ko uzrakstīt ziņā:</p>
-      <ul>
-        <li data-i="k1">nosaukums un ar ko nodarbojaties</li>
-        <li data-i="k2">vai jau ir lapa vai profils sociālajos tīklos</li>
-        <li data-i="k3">kādās valodās vajag lapu</li>
-        <li data-i="k4">līdz kuram laikam vēlētos</li>
-      </ul>
-    </div>
+    <form class="card" id="form" novalidate>
+      <p class="hand" data-i="f_title">Uzrakstiet tieši šeit</p>
+      <label for="f-name" data-i="f_name">Vārds</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80">
+      <label for="f-contact" data-i="f_contact">E-pasts vai WhatsApp numurs</label>
+      <input id="f-contact" name="contact" type="text" autocomplete="email" required maxlength="120">
+      <label for="f-msg" data-i="f_msg">Ziņa</label>
+      <textarea id="f-msg" name="message" rows="5" required maxlength="3000" data-ph="f_ph" placeholder="Ar ko nodarbojaties, kāda lapa vajadzīga, līdz kuram laikam"></textarea>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="send" type="submit" id="f-send" data-i="f_send">Nosūtīt</button>
+      <p class="fmsg" id="f-status" role="status"></p>
+    </form>
   </div>
 </section>
 </main>
@@ -317,8 +330,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <script>
 {
 const T={
-ru:{"wa":"Написать в WhatsApp","wanote":"WhatsApp только для сообщений, пожалуйста, не звоните.","nav1": "Что делаю", "nav2": "Как работаем", "nav3": "Вопросы", "nav4": "Контакты", "h1": "Делаю сайты для вашего бизнеса", "lead": "Кафе, салон, мастерская или магазин: сделаю понятный сайт, где клиент сразу видит, чем вы занимаетесь, сколько это стоит и как с вами связаться. Без шаблонной скуки и без лишних сложностей для вас.", "cta": "Написать на почту", "cta2": "Что я делаю", "where": "Елгава и вся Латвия · работаю на русском, латышском и английском", "n4": "фото ваших работ", "n1": "звонок в одно касание", "n2": "адрес и карта сразу", "n3": "цены без «уточняйте»", "s_h": "Какие сайты я делаю", "s_p": "Каждый сайт собираю вручную под конкретный бизнес. Вы получаете готовый адрес в интернете, который можно дать клиентам, напечатать на визитке или добавить в Google Maps.", "s1t": "Сайт-визитка", "s1p": "Одна страница: кто вы, что предлагаете, цены, адрес, телефон и кнопка «написать». Подходит почти любому маленькому бизнесу.", "s1g": "самый частый", "s2t": "Меню и прайс", "s2p": "Для кафе, пекарен, салонов и мастеров: аккуратное меню или прайс-лист, который удобно открыть с телефона по QR-коду.", "s2g": "для QR-кода", "s3t": "Страница под акцию или услугу", "s3p": "Отдельная страница для одной услуги, открытия, сезонного предложения или рекламы в соцсетях.", "s3g": "под рекламу", "s4t": "Сайт на двух-трёх языках", "s4p": "Латышский, русский и английский, с переключателем языка, как на этом сайте. Чтобы до вас дошли все клиенты Елгавы.", "s4g": "LV · RU · EN", "h_h": "Как мы работаем", "h1t": "Вы пишете мне", "h1p": "Пару слов о бизнесе и что хотите видеть на сайте. Можно прислать ссылки на сайты, которые нравятся.", "h2t": "Я рисую набросок", "h2p": "Показываю, как будет выглядеть сайт, и называю цену и срок заранее, до начала работы.", "h3t": "Делаю сайт", "h3p": "Собираю страницы, тексты и фото. Вы смотрите промежуточный вариант и говорите, что поправить.", "h4t": "Сайт в интернете", "h4p": "Публикую сайт, помогаю с адресом и показываю, как поменять цены или фото самостоятельно.", "w_h": "Почему со мной просто", "w1": "Вы общаетесь напрямую со мной, а не с менеджером.", "w2": "Цена известна до начала работы и не растёт по ходу.", "w3": "Сайт быстро открывается на телефоне: большинство клиентов придут именно оттуда.", "w4": "Объясняю всё простыми словами, без технического жаргона.", "f_h": "Частые вопросы", "q1": "Сколько стоит сайт?", "a1": "Зависит от того, сколько страниц и языков нужно. Напишите, что вам нужно, и я назову точную цену заранее. Консультация бесплатная.", "q2": "Сколько времени это занимает?", "a2": "Простой сайт-визитку обычно можно сделать за одну-две недели. Многое зависит от того, как быстро готовы тексты и фото.", "q3": "У меня нет текстов и фото. Что делать?", "a3": "Ничего страшного. Помогу составить тексты по вашим ответам на простые вопросы и подскажу, какие фото снять на телефон.", "q4": "Смогу ли я потом что-то менять сам?", "a4": "Да. Покажу, как поменять цены, телефон или фото. А если не хочется разбираться, просто напишите, и я поправлю.", "c_h": "Расскажите о своём бизнесе", "c_p": "Напишите пару строк: чем вы занимаетесь и какой сайт хотите. Отвечу и предложу, как это лучше сделать.", "copy": "Скопировать адрес", "k_h": "Что написать в сообщении:", "k1": "название и чем занимаетесь", "k2": "есть ли уже сайт или страница в соцсетях", "k3": "на каких языках нужен сайт", "k4": "к какому сроку хотелось бы", "f1": "сайты на заказ, Елгава", "copied": "Адрес скопирован", "nocopy": "Не получилось скопировать, выделите адрес вручную", "title": "Fedorukstudio — сайты для бизнеса", "subj": "Сайт"},
-lv:{wa:"Rakstīt WhatsApp",wanote:"WhatsApp tikai ziņām, lūdzu, nezvaniet.",nav1:"Ko es daru",nav2:"Kā strādājam",nav3:"Jautājumi",nav4:"Kontakti",
+ru:{"f_title":"Напишите прямо здесь","f_name":"Имя","f_contact":"E-mail или номер WhatsApp","f_msg":"Сообщение","f_ph":"Чем занимаетесь, какой нужен сайт, к какому сроку","f_send":"Отправить","f_wait":"Отправляю…","f_ok":"Спасибо! Сообщение отправлено, скоро отвечу.","f_err":"Не получилось отправить. Напишите, пожалуйста, на fedorukstudio@gmail.com или в WhatsApp.","f_req":"Пожалуйста, заполните все поля.","wa":"Написать в WhatsApp","wanote":"WhatsApp только для сообщений, пожалуйста, не звоните.","nav1": "Что делаю", "nav2": "Как работаем", "nav3": "Вопросы", "nav4": "Контакты", "h1": "Делаю сайты для вашего бизнеса", "lead": "Кафе, салон, мастерская или магазин: сделаю понятный сайт, где клиент сразу видит, чем вы занимаетесь, сколько это стоит и как с вами связаться. Без шаблонной скуки и без лишних сложностей для вас.", "cta": "Написать на почту", "cta2": "Что я делаю", "where": "Елгава и вся Латвия · работаю на русском, латышском и английском", "n4": "фото ваших работ", "n1": "звонок в одно касание", "n2": "адрес и карта сразу", "n3": "цены без «уточняйте»", "s_h": "Какие сайты я делаю", "s_p": "Каждый сайт собираю вручную под конкретный бизнес. Вы получаете готовый адрес в интернете, который можно дать клиентам, напечатать на визитке или добавить в Google Maps.", "s1t": "Сайт-визитка", "s1p": "Одна страница: кто вы, что предлагаете, цены, адрес, телефон и кнопка «написать». Подходит почти любому маленькому бизнесу.", "s1g": "самый частый", "s2t": "Меню и прайс", "s2p": "Для кафе, пекарен, салонов и мастеров: аккуратное меню или прайс-лист, который удобно открыть с телефона по QR-коду.", "s2g": "для QR-кода", "s3t": "Страница под акцию или услугу", "s3p": "Отдельная страница для одной услуги, открытия, сезонного предложения или рекламы в соцсетях.", "s3g": "под рекламу", "s4t": "Сайт на двух-трёх языках", "s4p": "Латышский, русский и английский, с переключателем языка, как на этом сайте. Чтобы до вас дошли все клиенты Елгавы.", "s4g": "LV · RU · EN", "h_h": "Как мы работаем", "h1t": "Вы пишете мне", "h1p": "Пару слов о бизнесе и что хотите видеть на сайте. Можно прислать ссылки на сайты, которые нравятся.", "h2t": "Я рисую набросок", "h2p": "Показываю, как будет выглядеть сайт, и называю цену и срок заранее, до начала работы.", "h3t": "Делаю сайт", "h3p": "Собираю страницы, тексты и фото. Вы смотрите промежуточный вариант и говорите, что поправить.", "h4t": "Сайт в интернете", "h4p": "Публикую сайт, помогаю с адресом и показываю, как поменять цены или фото самостоятельно.", "w_h": "Почему со мной просто", "w1": "Вы общаетесь напрямую со мной, а не с менеджером.", "w2": "Цена известна до начала работы и не растёт по ходу.", "w3": "Сайт быстро открывается на телефоне: большинство клиентов придут именно оттуда.", "w4": "Объясняю всё простыми словами, без технического жаргона.", "f_h": "Частые вопросы", "q1": "Сколько стоит сайт?", "a1": "Зависит от того, сколько страниц и языков нужно. Напишите, что вам нужно, и я назову точную цену заранее. Консультация бесплатная.", "q2": "Сколько времени это занимает?", "a2": "Простой сайт-визитку обычно можно сделать за одну-две недели. Многое зависит от того, как быстро готовы тексты и фото.", "q3": "У меня нет текстов и фото. Что делать?", "a3": "Ничего страшного. Помогу составить тексты по вашим ответам на простые вопросы и подскажу, какие фото снять на телефон.", "q4": "Смогу ли я потом что-то менять сам?", "a4": "Да. Покажу, как поменять цены, телефон или фото. А если не хочется разбираться, просто напишите, и я поправлю.", "c_h": "Расскажите о своём бизнесе", "c_p": "Напишите пару строк: чем вы занимаетесь и какой сайт хотите. Отвечу и предложу, как это лучше сделать.", "copy": "Скопировать адрес", "k_h": "Что написать в сообщении:", "k1": "название и чем занимаетесь", "k2": "есть ли уже сайт или страница в соцсетях", "k3": "на каких языках нужен сайт", "k4": "к какому сроку хотелось бы", "f1": "сайты на заказ, Елгава", "copied": "Адрес скопирован", "nocopy": "Не получилось скопировать, выделите адрес вручную", "title": "Fedorukstudio — сайты для бизнеса", "subj": "Сайт"},
+lv:{f_title:"Uzrakstiet tieši šeit",f_name:"Vārds",f_contact:"E-pasts vai WhatsApp numurs",f_msg:"Ziņa",f_ph:"Ar ko nodarbojaties, kāda lapa vajadzīga, līdz kuram laikam",f_send:"Nosūtīt",f_wait:"Sūtu…",f_ok:"Paldies! Ziņa nosūtīta, drīz atbildēšu.",f_err:"Neizdevās nosūtīt. Lūdzu, uzrakstiet uz fedorukstudio@gmail.com vai WhatsApp.",f_req:"Lūdzu, aizpildiet visus laukus.",wa:"Rakstīt WhatsApp",wanote:"WhatsApp tikai ziņām, lūdzu, nezvaniet.",nav1:"Ko es daru",nav2:"Kā strādājam",nav3:"Jautājumi",nav4:"Kontakti",
 h1:"Veidoju mājaslapas jūsu biznesam",
 lead:"Kafejnīca, salons, darbnīca vai veikals: izveidošu skaidru mājaslapu, kurā klients uzreiz redz, ar ko jūs nodarbojaties, cik tas maksā un kā ar jums sazināties. Bez garlaicīgiem šabloniem un liekām sarežģītībām.",
 cta:"Rakstīt e-pastu",cta2:"Ko es daru",where:"Jelgava un visa Latvija · strādāju latviešu, krievu un angļu valodā",
@@ -341,7 +354,7 @@ c_h:"Pastāstiet par savu biznesu",c_p:"Uzrakstiet pāris rindas: ar ko nodarboj
 copy:"Kopēt adresi",copied:"Adrese nokopēta",nocopy:"Neizdevās nokopēt, iezīmējiet adresi ar roku",
 k_h:"Ko uzrakstīt ziņā:",k1:"nosaukums un ar ko nodarbojaties",k2:"vai jau ir lapa vai profils sociālajos tīklos",k3:"kādās valodās vajag lapu",k4:"līdz kuram laikam vēlētos",f1:"mājaslapas pēc pasūtījuma, Jelgava",
 title:"Fedorukstudio — mājaslapas biznesam",subj:"Mājaslapa"},
-en:{wa:"Message on WhatsApp",wanote:"WhatsApp is for messages only, please don't call.",nav1:"What I do",nav2:"How it works",nav3:"Questions",nav4:"Contact",
+en:{f_title:"Write to me right here",f_name:"Name",f_contact:"Email or WhatsApp number",f_msg:"Message",f_ph:"What you do, what kind of site you need, and by when",f_send:"Send",f_wait:"Sending…",f_ok:"Thank you! Your message is sent, I'll reply soon.",f_err:"Couldn't send. Please write to fedorukstudio@gmail.com or on WhatsApp.",f_req:"Please fill in all fields.",wa:"Message on WhatsApp",wanote:"WhatsApp is for messages only, please don't call.",nav1:"What I do",nav2:"How it works",nav3:"Questions",nav4:"Contact",
 h1:"I make websites for your business",
 lead:"A café, salon, workshop or shop: I'll build a clear website where customers instantly see what you do, what it costs and how to reach you. No dull templates, no extra hassle for you.",
 cta:"Send me an email",cta2:"What I do",where:"Jelgava and all of Latvia · I work in Latvian, Russian and English",
@@ -369,6 +382,7 @@ let cur='lv';
 const set=l=>{
   if(!T[l])l='lv';cur=l;const d=T[l];
   document.querySelectorAll('[data-i]').forEach(e=>{const v=d[e.dataset.i];if(v)e.textContent=v});
+  document.querySelectorAll('[data-ph]').forEach(e=>{const v=d[e.dataset.ph];if(v)e.placeholder=v});
   document.documentElement.lang=l;document.title=d.title;
   document.querySelectorAll('[data-mail]').forEach(a=>a.href='mailto:fedorukstudio@gmail.com?subject='+encodeURIComponent(d.subj));
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
@@ -385,6 +399,23 @@ let st=null;try{st=localStorage.getItem('fs-theme')}catch(e){}
 setT(st==='light'?'light':'dark');
 tb.addEventListener('click',()=>setT(mode==='dark'?'light':'dark'));
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setT(mode)));
+const form=document.getElementById('form'),fst=document.getElementById('f-status'),fsend=document.getElementById('f-send');
+form.addEventListener('submit',async ev=>{
+  ev.preventDefault();const d=T[cur],fd=new FormData(form);
+  if(fd.get('_honey'))return;
+  const name=(fd.get('name')||'').trim(),contact=(fd.get('contact')||'').trim(),message=(fd.get('message')||'').trim();
+  fst.className='fmsg';
+  if(!name||!contact||!message){fst.textContent=d.f_req;fst.classList.add('bad');return}
+  fsend.disabled=true;fsend.textContent=d.f_wait;fst.textContent='';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/8c2efe211046bb73858729e6333818d4',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name,contact,message,_subject:'Fedorukstudio: '+name,_template:'table',_captcha:'false',language:cur})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==='false'||j.success===false)throw 0;
+    form.reset();fst.textContent=d.f_ok;
+  }catch(e){fst.textContent=d.f_err;fst.classList.add('bad')}
+  fsend.disabled=false;fsend.textContent=d.f_send;
+});
 const toast=document.getElementById('toast');
 document.getElementById('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText('fedorukstudio@gmail.com');toast.textContent=T[cur].copied}
