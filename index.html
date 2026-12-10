@@ -475,7 +475,7 @@ document.getElementById('copy').addEventListener('click',async()=>{
 /* helper: rule-based answers, no AI service */
 const WA='+371 29 470 494',EM='fedorukstudio@gmail.com';
 const B={
-lv:{hi:"Sveiki! Esmu Fedorukstudio palīgs. Pajautājiet par cenām, termiņiem vai to, kādas lapas es veidoju. Ja vajag cilvēku, rakstiet WhatsApp vai e-pastu.",
+lv:{busy:"Vēl atbildu uz iepriekšējo jautājumu, mirklīti.",queue:"Bezmaksas AI atbild reizi 30 sekundēs. Atbilde pēc {s} s…",hi:"Sveiki! Esmu Fedorukstudio palīgs. Pajautājiet par cenām, termiņiem vai to, kādas lapas es veidoju. Ja vajag cilvēku, rakstiet WhatsApp vai e-pastu.",
 chips:[["price","Cik maksā?"],["time","Cik ilgi?"],["types","Kādas lapas?"],["contact","Kā sazināties?"]],
 price:"Cena atkarīga no tā, cik lapu un valodu vajag. Uzrakstiet, kas jums nepieciešams, un es nosaukšu precīzu cenu jau pirms darba sākuma. Konsultācija ir bez maksas.",
 time:"Vienkāršu vizītkartes lapu parasti var izveidot 1–2 nedēļās. Daudz kas atkarīgs no tā, cik ātri ir gatavi teksti un foto.",
@@ -499,7 +499,7 @@ where:"Esmu Jelgavā, bet strādāju ar klientiem visā Latvijā. Visu var izrun
 examples:"Darbu piemēri drīz būs šeit. Pirms darba sākuma es vienmēr parādu skici, lai jūs redzētu, kā izskatīsies jūsu lapa.",
 urgent:"Ja vajag ļoti ātri, uzrakstiet termiņu WhatsApp, un es godīgi pateikšu, vai paspēšu.",
 none:"Uz šo labāk atbildēšu pats. Uzrakstiet man WhatsApp ("+WA+") vai uz "+EM+"."},
-ru:{hi:"Здравствуйте! Я помощник Fedorukstudio. Спросите о ценах, сроках или о том, какие сайты я делаю. Если нужен живой человек, пишите в WhatsApp или на почту.",
+ru:{busy:"Ещё отвечаю на предыдущий вопрос, секунду.",queue:"Бесплатный ИИ отвечает раз в 30 секунд. Ответ через {s} с…",hi:"Здравствуйте! Я помощник Fedorukstudio. Спросите о ценах, сроках или о том, какие сайты я делаю. Если нужен живой человек, пишите в WhatsApp или на почту.",
 chips:[["price","Сколько стоит?"],["time","Сколько по времени?"],["types","Какие сайты?"],["contact","Как связаться?"]],
 price:"Цена зависит от того, сколько нужно страниц и языков. Напишите, что вам нужно, и я назову точную цену заранее, до начала работы. Консультация бесплатная.",
 time:"Простой сайт-визитку обычно можно сделать за 1–2 недели. Многое зависит от того, как быстро готовы тексты и фото.",
@@ -523,7 +523,7 @@ where:"Я в Елгаве, но работаю с клиентами по все
 examples:"Примеры работ скоро появятся здесь. Перед началом работы я всегда показываю набросок, чтобы вы видели, как будет выглядеть ваш сайт.",
 urgent:"Если нужно очень срочно, напишите срок в WhatsApp, и я честно скажу, успею ли.",
 none:"На это лучше отвечу лично. Напишите мне в WhatsApp ("+WA+") или на "+EM+"."},
-en:{hi:"Hi! I'm the Fedorukstudio helper. Ask about prices, timing or what kind of sites I make. If you need a real person, write on WhatsApp or by email.",
+en:{busy:"Still answering your previous question, one moment.",queue:"The free AI answers once every 30 seconds. Reply in {s} s…",hi:"Hi! I'm the Fedorukstudio helper. Ask about prices, timing or what kind of sites I make. If you need a real person, write on WhatsApp or by email.",
 chips:[["price","How much?"],["time","How long?"],["types","What sites?"],["contact","How to reach you?"]],
 price:"The price depends on how many pages and languages you need. Tell me what you need and I'll give you an exact price before any work starts. The consultation is free.",
 time:"A simple one-page site usually takes 1–2 weeks. A lot depends on how quickly the texts and photos are ready.",
@@ -609,14 +609,15 @@ const askAI=async q=>{
 };
 let busy=false;
 document.getElementById('bot-in').addEventListener('submit',async e=>{
-  e.preventDefault();const q=bq.value.trim();if(!q||busy)return;
+  e.preventDefault();const q=bq.value.trim();if(!q)return;
   say(q,'u');bq.value='';const k=pick(q);
+  if(busy){setTimeout(()=>say(k!=='none'?B[cur][k]:B[cur].busy,'b'),300);return}
   const since=Date.now()-lastAI;
   const ql=cur;
   if(since<31000&&k!=='none'){setTimeout(()=>say(B[ql][k],'b'),350);return}
   busy=true;
   const dots=document.createElement('div');dots.className='msg b typing';dots.textContent='…';blog.appendChild(dots);blog.scrollTop=blog.scrollHeight;
-  if(since<31000)await sleep(31000-since);
+  if(since<31000){let left=Math.ceil((31000-since)/1000);const tick=()=>{dots.textContent=B[cur].queue.replace('{s}',left)};tick();while(left>0){await sleep(1000);left--;tick()}dots.textContent='…'}
   lastAI=Date.now();
   const a=await askAI(q);
   dots.remove();
