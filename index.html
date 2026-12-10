@@ -485,7 +485,7 @@ contact:"WhatsApp: "+WA+" (tikai ziņas, lūdzu, nezvaniet)\nE-pasts: "+EM+"\nVa
 photos:"Nekas briesmīgs, ja nav tekstu vai foto. Palīdzēšu sastādīt tekstus pēc jūsu atbildēm un ieteikšu, kādus foto uzņemt ar telefonu.",
 edit:"Jā, parādīšu, kā pašiem nomainīt cenas, telefonu vai foto. Vai vienkārši uzrakstiet, un es izlabošu.",
 thanks:"Lūdzu! Ja ir vēl jautājumi, rakstiet.",
-wait:"Ja forma ilgi “sūta”, pagaidiet līdz minūtei un pamēģiniet nosūtīt vēlreiz. Ja tik un tā neizdodas vai atbilde nenāk, rakstiet man WhatsApp: WA (tikai ziņas). Cenšos atbildēt pēc iespējas ātrāk.",
+wait:"Ja forma ilgi “sūta”, pagaidiet līdz minūtei un pamēģiniet nosūtīt vēlreiz. Ja tik un tā neizdodas vai atbilde nenāk, rakstiet man WhatsApp: "+WA+" (tikai ziņas). Cenšos atbildēt pēc iespējas ātrāk.",
 domain:"Lapu varu publicēt bez maksas uz adreses tipa jusu-nosaukums.github.io. Ja gribat savu adresi (piem. .lv), to pērk atsevišķi reizi gadā, un es palīdzēšu to pieslēgt.",
 hosting:"Mazai lapai uzturēšana var būt bez maksas, piemēram, GitHub Pages. Maksāt vajag tikai par savu domēnu, ja tādu gribat.",
 mobile:"Jā, visas lapas veidoju tā, lai tās ērti atvērtos telefonā. Lielākā daļa klientu nāk tieši no telefona.",
@@ -509,7 +509,7 @@ contact:"WhatsApp: "+WA+" (только сообщения, пожалуйста
 photos:"Ничего страшного, если нет текстов или фото. Помогу составить тексты по вашим ответам и подскажу, какие фото снять на телефон.",
 edit:"Да, покажу, как самому поменять цены, телефон или фото. Или просто напишите, и я поправлю.",
 thanks:"Пожалуйста! Если будут ещё вопросы, пишите.",
-wait:"Если форма долго «отправляет», подождите до минуты и попробуйте отправить ещё раз. Если всё равно не выходит или нет ответа, напишите мне в WhatsApp: WA (только сообщения). Стараюсь отвечать как можно быстрее.",
+wait:"Если форма долго «отправляет», подождите до минуты и попробуйте отправить ещё раз. Если всё равно не выходит или нет ответа, напишите мне в WhatsApp: "+WA+" (только сообщения). Стараюсь отвечать как можно быстрее.",
 domain:"Сайт могу опубликовать бесплатно на адресе вида vashe-nazvanie.github.io. Если хотите свой адрес (например, .lv), он покупается отдельно раз в год, и я помогу его подключить.",
 hosting:"Для небольшого сайта размещение может быть бесплатным, например на GitHub Pages. Платить нужно только за свой домен, если он вам нужен.",
 mobile:"Да, все сайты делаю так, чтобы они удобно открывались на телефоне. Большинство клиентов приходят именно с телефона.",
@@ -533,7 +533,7 @@ contact:"WhatsApp: "+WA+" (messages only, please don't call)\nEmail: "+EM+"\nOr 
 photos:"No problem if you have no texts or photos. I'll help write the texts from your answers and suggest which photos to take on your phone.",
 edit:"Yes, I'll show you how to change prices, phone or photos yourself. Or just write and I'll fix it.",
 thanks:"You're welcome! Write if you have more questions.",
-wait:"If the form keeps “sending”, wait up to a minute and try sending again. If it still doesn't work or you get no reply, message me on WhatsApp: WA (messages only). I try to answer as quickly as I can.",
+wait:"If the form keeps “sending”, wait up to a minute and try sending again. If it still doesn't work or you get no reply, message me on WhatsApp: "+WA+" (messages only). I try to answer as quickly as I can.",
 domain:"I can publish the site for free at an address like your-name.github.io. If you want your own address (for example .lv), it's bought separately once a year and I'll help connect it.",
 hosting:"For a small site, hosting can be free, for example on GitHub Pages. You only pay for your own domain if you want one.",
 mobile:"Yes, I build every site to work well on phones. Most of your customers will come from a phone.",
@@ -570,6 +570,7 @@ const KW=[
 ["contact",["whatsapp","e-past","epast","email","mail","sazin","kontakt","tālr","zvan","call","contact","reach","почт","связ","контакт","звон","номер"]],
 ["types",["kād","vizītk","ēdienk","menu","what","site","website","landing","какие","какой","визитк","меню","сайт","лендинг"]],
 ["hi",["sveik","labdien","čau","hello","hi ","hey","привет","здравств","добр"]]];
+const qlang=q=>/[а-яё]/i.test(q)?'ru':/[āčēģīķļņšūž]/i.test(q)?'lv':(cur==='ru'?'en':cur);
 const pick=q=>{q=' '+q.toLowerCase()+' ';for(const[k,ws]of KW)if(ws.some(w=>q.includes(w)))return k;return 'none'};
 const bot=document.getElementById('bot'),bbtn=document.getElementById('bot-btn'),blog=document.getElementById('bot-log'),bchips=document.getElementById('bot-chips'),bq=document.getElementById('bot-q');
 const say=(t,who)=>{const m=document.createElement('div');m.className='msg '+who;m.textContent=t;blog.appendChild(m);blog.scrollTop=blog.scrollHeight};
@@ -611,14 +612,15 @@ document.getElementById('bot-in').addEventListener('submit',async e=>{
   e.preventDefault();const q=bq.value.trim();if(!q||busy)return;
   say(q,'u');bq.value='';const k=pick(q);
   const since=Date.now()-lastAI;
-  if(since<31000&&k!=='none'){setTimeout(()=>say(B[cur][k],'b'),350);return}
+  const ql=qlang(q);
+  if(since<31000&&k!=='none'){setTimeout(()=>say(B[ql][k],'b'),350);return}
   busy=true;
   const dots=document.createElement('div');dots.className='msg b typing';dots.textContent='…';blog.appendChild(dots);blog.scrollTop=blog.scrollHeight;
   if(since<31000)await sleep(31000-since);
   lastAI=Date.now();
   const a=await askAI(q);
   dots.remove();
-  const ans=a||B[cur][k];
+  const ans=a||B[ql][k];
   say(ans,'b');
   hist.push({role:'user',content:q},{role:'assistant',content:ans});
   busy=false;
