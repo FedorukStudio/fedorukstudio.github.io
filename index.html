@@ -591,7 +591,7 @@ Facts you may use (do not invent anything else):
 - Sites work well on phones; basic Google and Google Maps setup; can publish free on github.io; own domain like .lv is bought separately yearly.
 - No big online shops with payments; can do a catalogue with an "order on WhatsApp" button. Can redesign old sites, add Instagram/Facebook/TikTok links.
 - Contact: WhatsApp +371 29 470 494 (messages only, no calls), email fedorukstudio@gmail.com, or the form at the bottom of the page. If the form is slow, wait up to a minute, try again, or write on WhatsApp.
-Rules: answer in the same language as the visitor's message (Latvian, Russian or English; if unclear use {LANG}). Plain text, no markdown, 1-3 short sentences, friendly. Only answer questions about the studio, websites and contacting the studio; politely decline anything else and suggest writing on WhatsApp. If you don't know, say so and suggest WhatsApp or email.`;
+Rules: always answer ONLY in {LANG}, whatever language the visitor writes in. Plain text, no markdown, 1-3 short sentences, friendly. Only answer questions about the studio, websites and contacting the studio; politely decline anything else and suggest writing on WhatsApp. If you don't know, say so and suggest WhatsApp or email.`;
 const LN={lv:'Latvian',ru:'Russian',en:'English'};
 const hist=[];let lastAI=0;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -599,7 +599,7 @@ const askAI=async q=>{
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
   try{
     const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({model:'openai',messages:[{role:'system',content:SYS.replace("{LANG}",LN[cur])},...hist.slice(-6),{role:'user',content:q}]})});
+      body:JSON.stringify({model:'openai',messages:[{role:'system',content:SYS.replace("{LANG}",LN[cur])},...hist.slice(-6),{role:'user',content:q+'\n\n(Reply in '+LN[cur]+'.)'}]})});
     if(!r.ok)return null;
     const j=await r.json();let a=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
     if(typeof a!=='string'||!a.trim())return null;
@@ -612,7 +612,7 @@ document.getElementById('bot-in').addEventListener('submit',async e=>{
   e.preventDefault();const q=bq.value.trim();if(!q||busy)return;
   say(q,'u');bq.value='';const k=pick(q);
   const since=Date.now()-lastAI;
-  const ql=qlang(q);
+  const ql=cur;
   if(since<31000&&k!=='none'){setTimeout(()=>say(B[ql][k],'b'),350);return}
   busy=true;
   const dots=document.createElement('div');dots.className='msg b typing';dots.textContent='…';blog.appendChild(dots);blog.scrollTop=blog.scrollHeight;
